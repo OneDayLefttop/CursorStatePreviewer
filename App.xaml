@@ -1,0 +1,62 @@
+<Application
+    x:Class="CursorStatePreviewer.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:CursorStatePreviewer">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="StateCardBackgroundBrush" Color="#F0F3F8" />
+                    <SolidColorBrush x:Key="StateCardBorderBrush" Color="#9DA9BA" />
+                    <SolidColorBrush x:Key="StateCardHoverBackgroundBrush" Color="#DCEAFF" />
+                    <SolidColorBrush x:Key="StateCardHoverBorderBrush" Color="#276CC7" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="StateCardBackgroundBrush" Color="#272C35" />
+                    <SolidColorBrush x:Key="StateCardBorderBrush" Color="#677386" />
+                    <SolidColorBrush x:Key="StateCardHoverBackgroundBrush" Color="#263C5C" />
+                    <SolidColorBrush x:Key="StateCardHoverBorderBrush" Color="#78AEF4" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="StateCardBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="StateCardBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="StateCardHoverBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="StateCardHoverBorderBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <Style TargetType="local:CursorStateCard">
+                <Setter Property="Margin" Value="4" />
+                <Setter Property="Padding" Value="16" />
+                <Setter Property="MinWidth" Value="135" />
+                <Setter Property="MinHeight" Value="90" />
+                <Setter Property="MaxWidth" Value="250" />
+                <Setter Property="MaxHeight" Value="150" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="Background" Value="{ThemeResource StateCardBackgroundBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource StateCardBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1.5" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="local:CursorStateCard">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{TemplateBinding CornerRadius}"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter Content="{TemplateBinding Content}"
+                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
