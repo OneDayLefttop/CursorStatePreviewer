@@ -13,3 +13,5 @@ dotnet run --project .\CursorStatePreviewer.csproj
 首次构建会从 NuGet 还原 Windows App SDK。该项目使用 Windows App SDK `2.3.1`，需要 Windows 10 1809 或更高版本，并且作为未打包 WinUI 3 程序运行。
 
 若提示缺少 Windows App Runtime，请安装与项目中 `Microsoft.WindowsAppSDK` 版本相匹配的运行时。
+
+**大模型生成**
