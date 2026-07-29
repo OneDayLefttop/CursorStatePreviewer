@@ -1,23 +1,58 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.IO;
 using Microsoft.UI;
 using Microsoft.UI.Input;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.Windows.ApplicationModel.Resources;
 using Windows.Graphics;
 
 namespace CursorStatePreviewer;
 
 public sealed partial class MainWindow : Window
 {
-    public ObservableCollection<CursorStateViewModel> States { get; } = new(CursorStateDefinition.All);
+    private readonly AppLocalizer _localizer;
+
+    public ObservableCollection<CursorStateViewModel> States { get; }
 
     public MainWindow()
     {
         InitializeComponent();
+        _localizer = new AppLocalizer();
+        States = new(CursorStateDefinition.Create(_localizer));
+        ApplyLocalizedText();
+        SetWindowIcon();
         AppWindow.Resize(new SizeInt32(1200, 900));
         BuildStateGrid();
+    }
+
+    private void ApplyLocalizedText()
+    {
+        Title = _localizer.Get("WindowTitle");
+        PageTitleText.Text = _localizer.Get("PageTitle");
+        PageDescriptionText.Text = _localizer.Get("PageDescription");
+        PreviewInfoBar.Title = _localizer.Get("PreviewInfoBarTitle");
+        PreviewInfoBar.Message = _localizer.Get("PreviewInfoBarMessage");
+    }
+
+    private void SetWindowIcon()
+    {
+        var iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "CursorStatePreviewer.ico");
+
+        if (File.Exists(iconPath))
+        {
+            try
+            {
+                AppWindow.SetIcon(iconPath);
+            }
+            catch (Exception exception)
+            {
+                Debug.WriteLine($"Unable to set the window icon: {exception}");
+            }
+        }
     }
 
     private void BuildStateGrid()
@@ -41,7 +76,7 @@ public sealed partial class MainWindow : Window
             content.Children.Add(new TextBlock { Text = state.WindowsState, Opacity = 0.65 });
             content.Children.Add(new TextBlock
             {
-                Text = "移入此区域即可切换",
+                Text = _localizer.Get("CardHoverHint"),
                 FontSize = 12,
                 Foreground = new SolidColorBrush(Colors.ForestGreen)
             });
@@ -70,23 +105,40 @@ public sealed class CursorStateViewModel
 
 public static class CursorStateDefinition
 {
-    public static IReadOnlyList<CursorStateViewModel> All { get; } =
+    public static IReadOnlyList<CursorStateViewModel> Create(AppLocalizer resources) =>
     [
-        new("正常选择", "Arrow", InputSystemCursorShape.Arrow),
-        new("帮助选择", "Help", InputSystemCursorShape.Help),
-        new("后台运行", "AppStarting", InputSystemCursorShape.AppStarting),
-        new("忙", "Wait", InputSystemCursorShape.Wait),
-        new("精确选择", "Cross", InputSystemCursorShape.Cross),
-        new("文本选择", "IBeam", InputSystemCursorShape.IBeam),
-        new("不可用", "UniversalNo", InputSystemCursorShape.UniversalNo),
-        new("垂直调整大小", "SizeNorthSouth", InputSystemCursorShape.SizeNorthSouth),
-        new("水平调整大小", "SizeWestEast", InputSystemCursorShape.SizeWestEast),
-        new("对角调整 NW-SE", "SizeNorthwestSoutheast", InputSystemCursorShape.SizeNorthwestSoutheast),
-        new("对角调整 NE-SW", "SizeNortheastSouthwest", InputSystemCursorShape.SizeNortheastSouthwest),
-        new("移动", "SizeAll", InputSystemCursorShape.SizeAll),
-        new("向上选择", "UpArrow", InputSystemCursorShape.UpArrow),
-        new("链接选择", "Hand", InputSystemCursorShape.Hand),
-        new("人物选择", "Person", InputSystemCursorShape.Person),
-        new("位置选择", "Pin", InputSystemCursorShape.Pin)
+        new(resources.Get("CursorArrow"), "Arrow", InputSystemCursorShape.Arrow),
+        new(resources.Get("CursorHelp"), "Help", InputSystemCursorShape.Help),
+        new(resources.Get("CursorAppStarting"), "AppStarting", InputSystemCursorShape.AppStarting),
+        new(resources.Get("CursorWait"), "Wait", InputSystemCursorShape.Wait),
+        new(resources.Get("CursorCross"), "Cross", InputSystemCursorShape.Cross),
+        new(resources.Get("CursorIBeam"), "IBeam", InputSystemCursorShape.IBeam),
+        new(resources.Get("CursorUniversalNo"), "UniversalNo", InputSystemCursorShape.UniversalNo),
+        new(resources.Get("CursorSizeNorthSouth"), "SizeNorthSouth", InputSystemCursorShape.SizeNorthSouth),
+        new(resources.Get("CursorSizeWestEast"), "SizeWestEast", InputSystemCursorShape.SizeWestEast),
+        new(resources.Get("CursorSizeNorthwestSoutheast"), "SizeNorthwestSoutheast", InputSystemCursorShape.SizeNorthwestSoutheast),
+        new(resources.Get("CursorSizeNortheastSouthwest"), "SizeNortheastSouthwest", InputSystemCursorShape.SizeNortheastSouthwest),
+        new(resources.Get("CursorSizeAll"), "SizeAll", InputSystemCursorShape.SizeAll),
+        new(resources.Get("CursorUpArrow"), "UpArrow", InputSystemCursorShape.UpArrow),
+        new(resources.Get("CursorHand"), "Hand", InputSystemCursorShape.Hand),
+        new(resources.Get("CursorPerson"), "Person", InputSystemCursorShape.Person),
+        new(resources.Get("CursorPin"), "Pin", InputSystemCursorShape.Pin)
     ];
+}
+
+public sealed class AppLocalizer
+{
+    private readonly ResourceManager _resourceManager;
+    private readonly ResourceMap _resources;
+    private readonly ResourceContext _context;
+
+    public AppLocalizer()
+    {
+        var resourceFile = Path.Combine(AppContext.BaseDirectory, "CursorStatePreviewer.pri");
+        _resourceManager = new ResourceManager(resourceFile);
+        _context = _resourceManager.CreateResourceContext();
+        _resources = _resourceManager.MainResourceMap.GetSubtree("Resources");
+    }
+
+    public string Get(string key) => _resources.GetValue(key, _context).ValueAsString;
 }

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>鼠标状态验证器</value></data>
+  <data name="PageTitle" xml:space="preserve"><value>当前鼠标状态验证</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>将鼠标移到任一方格，即会临时切换当前鼠标指针的状态。</value></data>
+  <data name="PreviewInfoBarTitle" xml:space="preserve"><value>预览提示</value></data>
+  <data name="PreviewInfoBarMessage" xml:space="preserve"><value>每个方格使用 WinUI 的原生系统光标状态；离开方格后由界面恢复正常状态。</value></data>
+  <data name="CardHoverHint" xml:space="preserve"><value>移入此区域即可切换</value></data>
+  <data name="CursorArrow" xml:space="preserve"><value>正常选择</value></data>
+  <data name="CursorHelp" xml:space="preserve"><value>帮助选择</value></data>
+  <data name="CursorAppStarting" xml:space="preserve"><value>后台运行</value></data>
+  <data name="CursorWait" xml:space="preserve"><value>忙</value></data>
+  <data name="CursorCross" xml:space="preserve"><value>精确选择</value></data>
+  <data name="CursorIBeam" xml:space="preserve"><value>文本选择</value></data>
+  <data name="CursorUniversalNo" xml:space="preserve"><value>不可用</value></data>
+  <data name="CursorSizeNorthSouth" xml:space="preserve"><value>垂直调整大小</value></data>
+  <data name="CursorSizeWestEast" xml:space="preserve"><value>水平调整大小</value></data>
+  <data name="CursorSizeNorthwestSoutheast" xml:space="preserve"><value>对角调整 NW-SE</value></data>
+  <data name="CursorSizeNortheastSouthwest" xml:space="preserve"><value>对角调整 NE-SW</value></data>
+  <data name="CursorSizeAll" xml:space="preserve"><value>移动</value></data>
+  <data name="CursorUpArrow" xml:space="preserve"><value>向上选择</value></data>
+  <data name="CursorHand" xml:space="preserve"><value>链接选择</value></data>
+  <data name="CursorPerson" xml:space="preserve"><value>人物选择</value></data>
+  <data name="CursorPin" xml:space="preserve"><value>位置选择</value></data>
+</root>
