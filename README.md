@@ -32,3 +32,5 @@ git push origin v1.0.0
 ```
 
 也可以在 GitHub 的 **Actions → Build and Release → Run workflow** 中输入版本号手动发布。
+
+**大模型生成**
