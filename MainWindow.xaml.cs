@@ -1,4 +1,6 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.IO;
 using Microsoft.UI;
 using Microsoft.UI.Input;
 using Microsoft.UI.Text;
@@ -16,8 +18,26 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        SetWindowIcon();
         AppWindow.Resize(new SizeInt32(1200, 900));
         BuildStateGrid();
+    }
+
+    private void SetWindowIcon()
+    {
+        var iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "CursorStatePreviewer.ico");
+
+        if (File.Exists(iconPath))
+        {
+            try
+            {
+                AppWindow.SetIcon(iconPath);
+            }
+            catch (Exception exception)
+            {
+                Debug.WriteLine($"Unable to set the window icon: {exception}");
+            }
+        }
     }
 
     private void BuildStateGrid()
