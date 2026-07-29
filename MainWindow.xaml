@@ -2,8 +2,7 @@
     x:Class="CursorStatePreviewer.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:CursorStatePreviewer"
-    Title="Cursor State Previewer">
+    xmlns:local="using:CursorStatePreviewer">
 
     <Grid Padding="28" RowSpacing="18">
         <Grid.RowDefinitions>
@@ -13,8 +12,8 @@
         </Grid.RowDefinitions>
 
         <StackPanel Spacing="6">
-            <TextBlock Text="当前鼠标状态验证" Style="{StaticResource TitleTextBlockStyle}" />
-            <TextBlock Text="将鼠标移到任一方格，即会临时切换当前鼠标指针的状态。" Opacity="0.72" />
+            <TextBlock x:Name="PageTitleText" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock x:Name="PageDescriptionText" Opacity="0.72" />
         </StackPanel>
 
         <ScrollViewer Grid.Row="1"
@@ -31,10 +30,9 @@
         </ScrollViewer>
 
         <InfoBar Grid.Row="2"
+                 x:Name="PreviewInfoBar"
                  IsOpen="True"
                  IsClosable="False"
-                 Severity="Informational"
-                 Title="预览提示"
-                 Message="每个方格使用 WinUI 的原生系统光标状态；离开方格后由界面恢复正常状态。" />
+                 Severity="Informational" />
     </Grid>
 </Window>

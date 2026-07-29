@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>Cursor State Previewer</value></data>
+  <data name="PageTitle" xml:space="preserve"><value>Current cursor state validation</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Move the pointer over a card to temporarily switch to that cursor state.</value></data>
+  <data name="PreviewInfoBarTitle" xml:space="preserve"><value>Preview tip</value></data>
+  <data name="PreviewInfoBarMessage" xml:space="preserve"><value>Each card uses a native WinUI system cursor state. The pointer returns to normal when it leaves the card.</value></data>
+  <data name="CardHoverHint" xml:space="preserve"><value>Move here to switch</value></data>
+  <data name="CursorArrow" xml:space="preserve"><value>Normal select</value></data>
+  <data name="CursorHelp" xml:space="preserve"><value>Help select</value></data>
+  <data name="CursorAppStarting" xml:space="preserve"><value>Working in background</value></data>
+  <data name="CursorWait" xml:space="preserve"><value>Busy</value></data>
+  <data name="CursorCross" xml:space="preserve"><value>Precision select</value></data>
+  <data name="CursorIBeam" xml:space="preserve"><value>Text select</value></data>
+  <data name="CursorUniversalNo" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="CursorSizeNorthSouth" xml:space="preserve"><value>Vertical resize</value></data>
+  <data name="CursorSizeWestEast" xml:space="preserve"><value>Horizontal resize</value></data>
+  <data name="CursorSizeNorthwestSoutheast" xml:space="preserve"><value>Diagonal resize NW-SE</value></data>
+  <data name="CursorSizeNortheastSouthwest" xml:space="preserve"><value>Diagonal resize NE-SW</value></data>
+  <data name="CursorSizeAll" xml:space="preserve"><value>Move</value></data>
+  <data name="CursorUpArrow" xml:space="preserve"><value>Alternate select</value></data>
+  <data name="CursorHand" xml:space="preserve"><value>Link select</value></data>
+  <data name="CursorPerson" xml:space="preserve"><value>Person select</value></data>
+  <data name="CursorPin" xml:space="preserve"><value>Location select</value></data>
+</root>
